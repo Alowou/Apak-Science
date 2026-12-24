@@ -17,6 +17,7 @@ h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:25px}p{margin:0;max-width:64ch}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 button,input,select{font:inherit}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.req{color:#0b2a8f;font-weight:800;font-size:1.25em}.oblig{margin:0;font-size:.9rem;font-weight:600}
 </style></head><body>
 
 <style>
@@ -46,13 +47,13 @@ form .ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-heigh
 <h1>Apprenez à faire parler les données de santé.</h1>
 <p class="chapo">Des ateliers gratuits en R, Python, SQL, Stata et SAS. Vous écrivez du code, vous le lancez dans votre navigateur et vous voyez tout de suite si c'est juste.</p>
 <form id="inscription" method="post" accept-charset="utf-8" novalidate>
-<label for="prenom">Prénom<input id="prenom" name="PRENOM" autocomplete="given-name" required maxlength="40" placeholder="Par exemple Djito"></label>
-<label for="courriel">Adresse e-mail<input id="courriel" name="EMAIL" type="email" autocomplete="email" required maxlength="150" placeholder="djito@exemple.fr"></label>
-<label for="accord" class="ok large"><input type="checkbox" id="accord" required><span>J'accepte de recevoir la lettre d'Apak Science. Je peux me désinscrire à tout moment.</span></label>
+<label for="prenom"><span class="lab">Prénom <span class="req" aria-hidden="true">*</span></span><input id="prenom" name="PRENOM" autocomplete="given-name" required maxlength="40" placeholder="Par exemple Alowou"></label>
+<label for="courriel"><span class="lab">Adresse e-mail <span class="req" aria-hidden="true">*</span></span><input id="courriel" name="EMAIL" type="email" autocomplete="email" required maxlength="150" placeholder="alowou@exemple.fr"></label>
+<label for="accord" class="ok large"><input type="checkbox" id="accord" required><span>J'accepte de recevoir la lettre d'Apak Science. Je peux me désinscrire à tout moment. <span class="req" aria-hidden="true">*</span></span></label>
+<p class="large oblig"><span class="req">*</span> Champ obligatoire. Sans la case cochée, l'inscription est impossible.</p>
 <input class="piege" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
 <button class="btn large" type="submit">Je m'inscris gratuitement</button>
 <div id="etat" class="large" role="status"></div>
-<iframe name="cible_brevo" id="cible_brevo" title="Envoi de l'inscription" hidden></iframe>
 <small class="large">Vos réponses servent uniquement à vous envoyer la lettre et les nouveaux ateliers. Lisez la <a href="#confidentialite">note de confidentialité</a>. Si vous utilisez une adresse universitaire, regardez aussi dans les courriers indésirables.</small>
 </form></div>
 <section class="essai" aria-labelledby="t-essai"><h3 id="t-essai">Essayez un défi</h3>
@@ -126,8 +127,8 @@ $('inscription').addEventListener('submit',e=>{
  for(const [i,t] of [['prenom','Indiquez votre prénom.'],['courriel','Vérifiez votre adresse e-mail.'],['accord','Cochez la case pour accepter de recevoir la lettre.']])if(!$(i).checkValidity()||(i!=='accord'&&!$(i).value.trim())){e.preventDefault();return dit(t,i)}
  let ok=false;try{ok=/(^|\.)sibforms\.com$/.test(new URL(LIEN_BREVO).hostname)}catch(x){}
  if(!ok){e.preventDefault();return dit('Les inscriptions ouvrent bientôt. Rien n\'a été enregistré.')}
- f.action=LIEN_BREVO;f.target='cible_brevo';f.method='post';
- dit('Envoi en cours…');
- $('cible_brevo').onload=()=>{f.reset();dit('Merci ! Ouvrez l\'e-mail que nous venons de vous envoyer et cliquez sur le lien pour confirmer votre inscription. Pensez à regarder dans les courriers indésirables.')}});
+ f.action=LIEN_BREVO;f.method='post';f.target='_blank';
+ dit('Merci ! Ouvrez l\'e-mail que nous venons de vous envoyer et cliquez sur le lien pour confirmer votre inscription. Pensez à regarder dans les courriers indésirables.');
+ setTimeout(()=>f.reset(),500)});
 }
 </script></body></html>
