@@ -52,6 +52,7 @@ form .ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-heigh
 <input class="piege" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
 <button class="btn large" type="submit">Je m'inscris gratuitement</button>
 <div id="etat" class="large" role="status"></div>
+<iframe name="cible_brevo" id="cible_brevo" title="Envoi de l'inscription" hidden></iframe>
 <small class="large">Vos réponses servent uniquement à vous envoyer la lettre et les nouveaux ateliers. Lisez la <a href="#confidentialite">note de confidentialité</a>. Si vous utilisez une adresse universitaire, regardez aussi dans les courriers indésirables.</small>
 </form></div>
 <section class="essai" aria-labelledby="t-essai"><h3 id="t-essai">Essayez un défi</h3>
@@ -125,10 +126,8 @@ $('inscription').addEventListener('submit',e=>{
  for(const [i,t] of [['prenom','Indiquez votre prénom.'],['courriel','Vérifiez votre adresse e-mail.'],['accord','Cochez la case pour accepter de recevoir la lettre.']])if(!$(i).checkValidity()||(i!=='accord'&&!$(i).value.trim())){e.preventDefault();return dit(t,i)}
  let ok=false;try{ok=/(^|\.)sibforms\.com$/.test(new URL(LIEN_BREVO).hostname)}catch(x){}
  if(!ok){e.preventDefault();return dit('Les inscriptions ouvrent bientôt. Rien n\'a été enregistré.')}
- e.preventDefault();dit('Envoi en cours…');const b=f.querySelector('button[type=submit]');b.disabled=true;
- fetch(LIEN_BREVO,{method:'POST',mode:'no-cors',body:new FormData(f)})
-  .then(()=>{f.reset();dit('Merci ! Ouvrez l\'e-mail que nous venons de vous envoyer et cliquez sur le lien pour confirmer votre inscription. Pensez à regarder dans les courriers indésirables.')})
-  .catch(()=>dit('L\'inscription n\'a pas fonctionné. Vérifiez votre connexion et réessayez.'))
-  .finally(()=>{b.disabled=false})});
+ f.action=LIEN_BREVO;f.target='cible_brevo';f.method='post';
+ dit('Envoi en cours…');
+ $('cible_brevo').onload=()=>{f.reset();dit('Merci ! Ouvrez l\'e-mail que nous venons de vous envoyer et cliquez sur le lien pour confirmer votre inscription. Pensez à regarder dans les courriers indésirables.')}});
 }
 </script></body></html>
