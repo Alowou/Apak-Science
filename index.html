@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Apak Science</title>
+<meta name="claude:search" content="Page d'accueil et d'inscription d'Apak Science, des ateliers gratuits en français sur les données de santé et l'économie de la santé. On essaie un petit défi en R, on parcourt les ateliers et on s'inscrit à la lettre. Grand aplat vermillon, titres noirs condensés. Autres noms, page de newsletter, landing page.">
+<meta name="description" content="Ateliers gratuits pour apprendre à analyser des données de santé en R, Python, SQL et SAS, directement dans le navigateur.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23111'/%3E%3Cpath d='M7 9h7v7h7v7h6v7h7' fill='none' stroke='%23ff4a1c' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono&family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141211);--ink:light-dark(#111,#f4efec);--v:#ff4a1c;--vt:light-dark(#b92a05,#ff8a68);--line:light-dark(#d9d4d0,#3a3532)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:25px}p{margin:0;max-width:64ch}a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+button,input,select{font:inherit}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--v);color:#111;padding-top:20px}
+.haut{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-bottom:clamp(28px,5vw,60px)}
+.marque{display:flex;gap:12px;align-items:center;font:800 27px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;text-decoration:none}.marque small{display:block;font:600 14px/1.3 "Instrument Sans",system-ui,sans-serif}.marque svg{flex:none;width:42px;height:42px}
+.haut nav{display:flex;gap:22px}.haut nav a{padding:10px 0;font-weight:600}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:36px 56px;align-items:stretch}
+h1{font-size:clamp(42px,6.4vw,72px)}.hero .chapo{font-size:19px;margin:18px 0 26px;max-width:46ch}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;scroll-margin-top:16px}
+form label{display:grid;gap:4px;font-weight:600;font-size:15px}.large{grid-column:1/-1}
+form input:not([type=checkbox]),form select{width:100%;min-height:48px;padding:8px 12px;border:2px solid #111;border-radius:8px;background:#fff;color:#111}
+form .ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-height:1.45}.ok input{width:24px;height:24px;flex:none;accent-color:#111;margin:0}
+.btn{min-height:52px;padding:10px 24px;border:0;border-radius:8px;background:#111;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{background:#333}
+.piege{position:absolute;left:-9999px}#etat{font-weight:600;min-height:26px}form small{font-size:14px;line-height:1.45}
+.essai{display:flex;flex-direction:column;align-items:flex-start;background:#111;color:#f4efec;border-radius:16px;padding:clamp(20px,3vw,32px)}.essai p{margin:10px 0 18px}
+.essai pre{font:15px/1.9 "Fira Mono",monospace;margin:0 0 16px;overflow-x:auto}.essai pre i{color:#9ccf90;font-style:normal}
+.essai input{width:150px;min-height:44px;padding:4px 10px;font:inherit;border:2px solid var(--v);border-radius:6px;background:#1d1a18;color:#fff}
+.essai .btn{background:var(--v);color:#111}.essai .btn:hover{background:#ff7049}#verdict{min-height:52px;margin:14px 0 0!important}
+.essai pre{max-width:100%}.essai svg{width:100%;height:auto;display:block;margin-top:auto}.essai text{fill:#cfc8c3;font-size:14px}
+</style>
+<header class="hero band"><div class="in">
+<div class="haut"><a class="marque" href="#haut" id="haut"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#111"/><path d="M7 9h7v7h7v7h6v7h7" fill="none" stroke="#ff4a1c" stroke-width="5"/></svg><span>Apak Science<small>Données et économie de la santé</small></span></a>
+<nav aria-label="Menu"><a href="#ateliers">Ateliers</a><a href="#inscription">S'inscrire</a></nav></div>
+<div class="duo"><div>
+<h1>Apprenez à faire parler les données de santé.</h1>
+<p class="chapo">Des ateliers gratuits en R, Python, SQL et SAS. Vous écrivez du code, vous le lancez dans votre navigateur et vous voyez tout de suite si c'est juste.</p>
+<form id="inscription" method="post" accept-charset="utf-8" novalidate>
+<label for="prenom">Prénom<input id="prenom" name="PRENOM" autocomplete="given-name" required maxlength="80"></label>
+<label for="nom">Nom<input id="nom" name="NOM" autocomplete="family-name" required maxlength="80"></label>
+<label for="courriel" class="large">Adresse e-mail<input id="courriel" name="EMAIL" type="email" autocomplete="email" required maxlength="150"></label>
+<label for="atelier" class="large">Atelier qui vous intéresse le plus<select id="atelier" name="ATELIER"></select></label>
+<label for="accord" class="ok large"><input type="checkbox" id="accord" name="OPT_IN" value="1" required><span>J'accepte de recevoir la lettre d'Apak Science. Je peux me désinscrire à tout moment.</span></label>
+<input class="piege" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" value="fr">
+<button class="btn large" type="submit">Je m'inscris gratuitement</button>
+<div id="etat" class="large" role="status"></div>
+<small class="large">Vos réponses servent uniquement à vous envoyer la lettre et les nouveaux ateliers. Lisez la <a href="#confidentialite">note de confidentialité</a>. Si vous utilisez une adresse universitaire, regardez aussi dans les courriers indésirables.</small>
+</form></div>
+<section class="essai" aria-labelledby="t-essai"><h3 id="t-essai">Essayez un défi</h3>
+<p>Dix patients sont suivis pendant 25 années au total. Quatre décèdent. Quel est le taux annuel de décès, en pourcentage ?</p>
+<pre><i># décès divisés par le temps de suivi total</i>
+4 / 25 * 100 = <input id="rep" inputmode="decimal" autocomplete="off" aria-label="Votre réponse en pourcentage"> %</pre>
+<button class="btn" id="verif" type="button">Vérifier</button>
+<p id="verdict" role="status"></p>
+<svg viewBox="0 0 400 300" role="img" aria-label="Courbe de survie en escalier, la part des patients en vie baisse à chaque décès"><path d="M10 14H92V70H170V126H262V196H338V262H392V276H10Z" fill="#ff4a1c" opacity=".16"/><path d="M10 14H92V70H170V126H262V196H338V262H392" fill="none" stroke="#ff4a1c" stroke-width="6"/><text x="106" y="50">Un décès, une marche</text><text x="10" y="296">Début du suivi</text><text x="392" y="296" text-anchor="end">Fin</text></svg>
+</section></div></div></header>
+
+<style>
+.recu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px 48px;margin-top:36px}.recu h3{margin-bottom:8px;border-top:5px solid var(--v);padding-top:14px}
+</style>
+<section class="band"><div class="in"><h2>Une lettre courte, utile dès la lecture</h2>
+<div class="recu"><div><h3>Un nouveau défi corrigé</h3><p>Un problème concret, le code pour le résoudre et l'erreur que presque tout le monde commet.</p></div>
+<div><h3>Des données à explorer</h3><p>Une base ouverte sur la santé, avec ce qu'elle permet d'étudier et ce qu'elle ne dit pas.</p></div>
+<div><h3>Les prochains ateliers</h3><p>Vous êtes prévenu dès qu'un atelier ou une vidéo sort. Un e-mail par mois au maximum.</p></div></div></div></section>
+
+<style>
+.noir{background:light-dark(#111,#000);color:#f4efec}.noir>.in>p{margin-top:12px;color:#cfc8c3}
+#liste{list-style:none;margin:32px 0 0;padding:0}#liste li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 110px;gap:8px 28px;align-items:center;padding:20px 0;border-top:1px solid #45403c}
+#liste h3{font-size:29px}#liste h3 span{display:block;font:600 15px/1.4 "Instrument Sans",system-ui,sans-serif;color:#ff8a68}#liste .btn{background:var(--v);color:#111}#liste .btn:hover{background:#ff7049}#liste .bientot{color:#cfc8c3;font-weight:600}
+@media(max-width:720px){#liste li{grid-template-columns:minmax(0,1fr)}#liste .btn{justify-self:start}}
+</style>
+<section class="band noir" id="ateliers"><div class="in"><h2>Les ateliers</h2><p>Aucune installation. Toutes les données sont fictives, et chaque défi a un indice et une solution.</p><ul id="liste"></ul></div></section>
+
+<style>
+.qui{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 64px}.qui p+p{margin-top:14px}.qui .btn{margin-top:22px;background:var(--v);color:#111}.qui .btn:hover{background:#ff7049}
+#confidentialite{border-top:1px solid var(--line);scroll-margin-top:0}#confidentialite h2{font-size:32px;margin-bottom:16px}#confidentialite p+p{margin-top:12px}#confidentialite .in{font-size:16px}
+footer{background:var(--v);color:#111}footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}footer.band{padding-block:28px}
+</style>
+<section class="band"><div class="in qui"><h2>Qui se cache derrière Apak Science ?</h2>
+<div><p>Amèvi Alowou, docteur en sciences économiques, spécialiste de l'économie de la santé. Il a assuré plus de 900 heures de cours à l'université, à Brest, Créteil, Tremblay-en-France et Dijon.</p>
+<p>Il a créé ces ateliers pour les étudiants, les soignants et les chercheurs qui veulent analyser leurs données eux-mêmes.</p><a class="btn" href="#inscription">Recevoir la lettre</a></div></div></section>
+
+<section class="band" id="confidentialite"><div class="in"><h2>Note de confidentialité</h2>
+<p>Le responsable du fichier est Amèvi Alowou, pour Apak Science. Contact <span id="contact"></span>.</p>
+<p>Le formulaire enregistre votre prénom, votre nom, votre adresse e-mail et l'atelier choisi. Ces informations servent à vous envoyer la lettre et à annoncer les nouveaux ateliers. La base légale est votre consentement.</p>
+<p>Elles sont hébergées par Brevo, le service qui envoie la lettre. Elles ne sont ni vendues ni échangées. Elles sont effacées à votre désinscription, ou trois ans après votre dernier contact.</p>
+<p>Chaque e-mail contient un lien de désinscription. Vous pouvez aussi demander à consulter, corriger ou effacer vos données, ou retirer votre accord. En cas de désaccord, vous pouvez saisir la <a href="https://www.cnil.fr">CNIL</a>.</p>
+<p>Le mini-défi de cette page n'enregistre rien. Les polices de caractères sont chargées depuis Google Fonts, qui reçoit alors votre adresse IP.</p></div></section>
+<footer class="band"><div class="in"><strong>Apak Science</strong><span>YouTube et Facebook, bientôt</span><a href="#confidentialite">Confidentialité</a></div></footer>
+
+<script>
+{
+// ===== Deux lignes à remplir avant la mise en ligne =====
+const LIEN_BREVO = '';   // adresse du formulaire Brevo, elle contient sibforms.com
+const CONTACT = '';      // adresse e-mail publique d'Apak Science
+// ========================================================
+const $=i=>document.getElementById(i);
+const G='https://alowou.github.io/';
+const A=[
+['SQL','120 défis','Interroger des bases de prévention, d\'hôpital, de ménages au Togo et de paludisme.',G+'Atelier-SQL-Sante/'],
+['Python','100 défis','Du premier filtre aux fenêtres glissantes avec pandas, sur la santé et le crédit.',G+'Atelier-Python-Sante/'],
+['R','100 défis avec dplyr','Filtrer, résumer et fusionner des tables, sur la santé et le crédit.',G+'Atelier-R-Sante/'],
+['Modèle de Markov','100 défis en R','Simuler une cohorte, calculer coûts et QALY, puis décider entre deux traitements.',G+'Atelier-Markov-Sante/'],
+['De la survie aux QALY','100 défis en R','Kaplan-Meier, modèle de Cox, extrapolation et évaluation à partir d\'un essai.',''],
+['Économétrie de la santé','100 défis en R','Logit, variables instrumentales et différences de différences sur des cas concrets.',''],
+['SAS et données du SNDS','100 défis','Joindre, nettoyer et repérer des malades dans des tables construites comme le SNDS.','']];
+$('liste').innerHTML=A.map(([n,d,t,u])=>`<li><h3>${n}<span>${d}</span></h3><p>${t}</p>${u?`<a class="btn" href="${u}" aria-label="Ouvrir l'atelier ${n}">Ouvrir</a>`:'<span class="bientot">Bientôt</span>'}</li>`).join('');
+$('atelier').innerHTML='<option>Tous</option>'+A.map(a=>`<option>${a[0]}</option>`).join('');
+$('contact').textContent=CONTACT||'à compléter avant la mise en ligne';
+$('verif').onclick=()=>{const t=$('rep').value.trim().replace(',','.').replace('%',''),x=t===''?NaN:+t;
+ $('verdict').textContent=isNaN(x)?'Écrivez un nombre, par exemple 12.':Math.abs(x-16)<.01||Math.abs(x-.16)<.0001?'Exact. Soit 16 décès pour 100 années de suivi. Les ateliers vont bien plus loin.':Math.abs(x-40)<.01?'40 % est la part de décès. Il faut diviser par le temps de suivi.':'Pas encore. Divisez 4 par 25, puis multipliez par 100.'};
+$('rep').onkeydown=e=>{if(e.key==='Enter')$('verif').click()};
+$('inscription').addEventListener('submit',e=>{
+ const f=e.target,dit=(t,c)=>{$('etat').textContent=t;if(c)$(c).focus()};
+ for(const [i,t] of [['prenom','Indiquez votre prénom.'],['nom','Indiquez votre nom.'],['courriel','Vérifiez votre adresse e-mail.'],['accord','Cochez la case pour accepter de recevoir la lettre.']])if(!$(i).checkValidity()||(i!=='accord'&&!$(i).value.trim())){e.preventDefault();return dit(t,i)}
+ let ok=false;try{ok=/(^|\.)sibforms\.com$/.test(new URL(LIEN_BREVO).hostname)}catch(x){}
+ if(!ok){e.preventDefault();return dit('Les inscriptions ouvrent bientôt. Rien n\'a été enregistré.')}
+ f.action=LIEN_BREVO;dit('Envoi en cours. Vous allez recevoir un e-mail de confirmation.')});
+}
+</script></body></html>
