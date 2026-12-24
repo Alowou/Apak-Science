@@ -28,6 +28,7 @@ button,input,select{font:inherit}
 h1{font-size:clamp(42px,6.4vw,72px)}.hero .chapo{font-size:19px;margin:18px 0 26px;max-width:46ch}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;scroll-margin-top:16px}
 form label{display:grid;gap:4px;font-weight:600;font-size:15px}.large{grid-column:1/-1}
+form input::placeholder{color:#777}
 form input:not([type=checkbox]),form select{width:100%;min-height:48px;padding:8px 12px;border:2px solid #111;border-radius:8px;background:#fff;color:#111}
 form .ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-height:1.45}.ok input{width:24px;height:24px;flex:none;accent-color:#111;margin:0}
 .btn{min-height:52px;padding:10px 24px;border:0;border-radius:8px;background:#111;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{background:#333}
@@ -45,8 +46,8 @@ form .ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-heigh
 <h1>Apprenez à faire parler les données de santé.</h1>
 <p class="chapo">Des ateliers gratuits en R, Python, SQL, Stata et SAS. Vous écrivez du code, vous le lancez dans votre navigateur et vous voyez tout de suite si c'est juste.</p>
 <form id="inscription" method="post" accept-charset="utf-8" novalidate>
-<label for="prenom">Prénom<input id="prenom" name="PRENOM" autocomplete="given-name" required maxlength="80"></label>
-<label for="courriel">Adresse e-mail<input id="courriel" name="EMAIL" type="email" autocomplete="email" required maxlength="150"></label>
+<label for="prenom">Prénom<input id="prenom" name="PRENOM" autocomplete="given-name" required maxlength="40" placeholder="Par exemple Djito"></label>
+<label for="courriel">Adresse e-mail<input id="courriel" name="EMAIL" type="email" autocomplete="email" required maxlength="150" placeholder="djito@exemple.fr"></label>
 <label for="accord" class="ok large"><input type="checkbox" id="accord" required><span>J'accepte de recevoir la lettre d'Apak Science. Je peux me désinscrire à tout moment.</span></label>
 <input class="piege" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
 <button class="btn large" type="submit">Je m'inscris gratuitement</button>
@@ -119,6 +120,8 @@ $('verif').onclick=()=>{const t=$('rep').value.trim().replace(',','.').replace('
 $('rep').onkeydown=e=>{if(e.key==='Enter')$('verif').click()};
 $('inscription').addEventListener('submit',e=>{
  const f=e.target,dit=(t,c)=>{$('etat').textContent=t;if(c)$(c).focus()};
+ const P=$('prenom').value.trim();
+ if(!/^\p{L}+(?:[ '’-]\p{L}+)*$/u.test(P)||P.replace(/[^\p{L}]/gu,'').length<2||P.length>40){e.preventDefault();return dit('Indiquez votre prénom avec des lettres seulement, sans chiffres ni symboles.','prenom')}
  for(const [i,t] of [['prenom','Indiquez votre prénom.'],['courriel','Vérifiez votre adresse e-mail.'],['accord','Cochez la case pour accepter de recevoir la lettre.']])if(!$(i).checkValidity()||(i!=='accord'&&!$(i).value.trim())){e.preventDefault();return dit(t,i)}
  let ok=false;try{ok=/(^|\.)sibforms\.com$/.test(new URL(LIEN_BREVO).hostname)}catch(x){}
  if(!ok){e.preventDefault();return dit('Les inscriptions ouvrent bientôt. Rien n\'a été enregistré.')}
